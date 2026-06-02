@@ -5,6 +5,7 @@ import { authApi } from '../services/api';
 import { useAuth } from '../hooks/useAuth';
 import { MdLock, MdPerson, MdVisibility, MdVisibilityOff } from 'react-icons/md';
 import styles from './AuthPage.module.css';
+import { APP_NAME } from '../constants/appBranding';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -37,7 +38,7 @@ export default function LoginPage() {
         <div className={styles.cardHeader}>
           <Link to="/" className={styles.logoLink}>
             <span style={{ color: 'var(--c-primary)', fontSize: 28 }}>⬡</span>
-            <span className={styles.logoText}>DeskFlow</span>
+            <span className={styles.logoText}>{APP_NAME}</span>
           </Link>
           <h1 className={styles.title}>Staff Login</h1>
           <p className={styles.subtitle}>Sign in to access the dashboard</p>
@@ -77,9 +78,6 @@ export default function LoginPage() {
         </form>
 
         <div className={styles.footer}>
-          <p className={styles.hint}>
-            Default: <code>admin</code> / <code>admin123</code>
-          </p>
           <Link to="/" className={styles.backLink}>← Back to Home</Link>
         </div>
       </div>

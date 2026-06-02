@@ -1,5 +1,7 @@
 node_modules/
 .env
+ticketing-backend/**/target/
+ticketing-backend/**/.idea/
 build/
 dist/
 .DS_Store

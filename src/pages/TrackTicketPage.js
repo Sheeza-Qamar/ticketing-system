@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { ticketApi } from '../services/api';
 import { MdSearch, MdAccessTime, MdBusiness, MdPerson } from 'react-icons/md';
 import styles from './TrackTicketPage.module.css';
+import { APP_NAME } from '../constants/appBranding';
 
 const statusSteps = ['OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED'];
 const statusIndex = (s) => statusSteps.indexOf(s);
@@ -22,9 +23,18 @@ export default function TrackTicketPage() {
     try {
       const { data } = await ticketApi.track(ticketNumber.trim().toUpperCase());
       setTicket(data);
-    } catch {
+    } catch (err) {
       setTicket(null);
-      toast.error('Ticket not found. Please check your ticket number.');
+      const status = err.response?.status;
+      if (status === 403) {
+        toast.error('Tracking is blocked by the server. Allow public access to /api/tickets/track in backend security.');
+      } else if (status === 404) {
+        toast.error('Ticket not found. Please check your ticket number.');
+      } else if (!err.response) {
+        toast.error('Cannot reach the server. Is the backend running on port 8080?');
+      } else {
+        toast.error('Could not load ticket. Please try again.');
+      }
     } finally {
       setLoading(false);
     }
@@ -38,7 +48,7 @@ export default function TrackTicketPage() {
       <div className={styles.header}>
         <Link to="/" className={styles.logo}>
           <span style={{ color: 'var(--c-primary)', fontSize: 26 }}>⬡</span>
-          <span>DeskFlow</span>
+          <span className={styles.logoName}>{APP_NAME}</span>
         </Link>
       </div>
 
@@ -83,6 +93,7 @@ export default function TrackTicketPage() {
               <div className={styles.ticketInfoRow}>
                 <span><MdAccessTime size={13} /> {new Date(ticket.createdAt).toLocaleString()}</span>
                 <span><MdBusiness size={13} /> {ticket.department}</span>
+                {ticket.software && <span><MdBusiness size={13} /> {ticket.software}</span>}
                 {ticket.assignedToName && <span><MdPerson size={13} /> {ticket.assignedToName}</span>}
               </div>
             </div>

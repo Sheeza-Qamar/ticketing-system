@@ -6,6 +6,7 @@ import {
   MdMenu, MdClose, MdPerson, MdKeyboardArrowDown
 } from 'react-icons/md';
 import styles from './AdminLayout.module.css';
+import { APP_NAME } from '../../constants/appBranding';
 
 const navItems = [
   { to: '/dashboard', icon: MdDashboard,           label: 'Dashboard' },
@@ -27,7 +28,7 @@ export default function AdminLayout({ children }) {
       <aside className={`${styles.sidebar} ${sidebarOpen ? '' : styles.collapsed}`}>
         <div className={styles.logo}>
           <span className={styles.logoIcon}>⬡</span>
-          {sidebarOpen && <span className={styles.logoText}>DeskFlow</span>}
+          {sidebarOpen && <span className={styles.logoText}>{APP_NAME}</span>}
         </div>
 
         <nav className={styles.nav}>

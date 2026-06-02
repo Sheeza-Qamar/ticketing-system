@@ -158,6 +158,7 @@ export default function DashboardPage() {
                   <th>Ticket #</th>
                   <th>Subject</th>
                   <th>From</th>
+                  <th>Software</th>
                   <th>Status</th>
                   <th>Priority</th>
                   <th>Date</th>
@@ -169,6 +170,7 @@ export default function DashboardPage() {
                     <td><code className={styles.ticketNum}>{t.ticketNumber}</code></td>
                     <td className={styles.subject}>{t.subject}</td>
                     <td>{t.fromName}</td>
+                    <td>{t.software || '—'}</td>
                     <td><span className={`badge badge-${t.status?.toLowerCase()}`}>{t.status?.replace('_', ' ')}</span></td>
                     <td><span className={`badge badge-${t.priority?.toLowerCase()}`}>{t.priority}</span></td>
                     <td className={styles.date}>{new Date(t.createdAt).toLocaleDateString()}</td>

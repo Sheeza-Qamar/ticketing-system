@@ -8,10 +8,9 @@ import {
   MdBusiness, MdAccessTime, MdCheckCircle, MdEdit, MdSave, MdClose
 } from 'react-icons/md';
 import styles from './TicketDetailPage.module.css';
+import { DEPARTMENTS, SOFTWARE_LIST, PRIORITIES } from '../constants/ticketOptions';
 
 const STATUSES = ['OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED', 'OVERDUE'];
-const PRIORITIES = ['LOW', 'NORMAL', 'HIGH', 'URGENT'];
-const DEPARTMENTS = ['SUPPORT', 'TECHNICAL', 'BILLING', 'SALES', 'HR', 'IT'];
 
 export default function TicketDetailPage() {
   const { id } = useParams();
@@ -38,6 +37,7 @@ export default function TicketDetailPage() {
           status: tRes.data.status,
           priority: tRes.data.priority,
           department: tRes.data.department,
+          software: tRes.data.software || 'PEF',
           assignedToId: tRes.data.assignedToId || '',
         });
         setAgents(aRes.data);
@@ -111,6 +111,7 @@ export default function TicketDetailPage() {
             <div className={styles.ticketInfo}>
               <span><MdAccessTime size={14} /> {new Date(ticket.createdAt).toLocaleString()}</span>
               <span><MdBusiness size={14} /> {ticket.department}</span>
+              {ticket.software && <span><MdBusiness size={14} /> {ticket.software}</span>}
               {ticket.assignedToName && <span><MdPerson size={14} /> Assigned: {ticket.assignedToName}</span>}
             </div>
           </div>
@@ -133,6 +134,7 @@ export default function TicketDetailPage() {
               <div className={styles.contactInfo}>
                 <div className={styles.contactName}>{ticket.fromName}</div>
                 <div className={styles.contactDetail}><MdEmail size={13} /> {ticket.fromEmail}</div>
+                {ticket.pakNo && <div className={styles.contactDetail}>Pak No: {ticket.pakNo}</div>}
                 {ticket.phone && <div className={styles.contactDetail}><MdPhone size={13} /> {ticket.phone}</div>}
               </div>
             </div>
@@ -229,6 +231,15 @@ export default function TicketDetailPage() {
               </div>
 
               <div className={styles.actionField}>
+                <label className={styles.actionLabel}>Software</label>
+                <select disabled={!editing} value={editing ? updateForm.software : (ticket.software || 'PEF')}
+                  onChange={e => setUpdateForm(f => ({ ...f, software: e.target.value }))}
+                  className={styles.actionSelect}>
+                  {SOFTWARE_LIST.map(s => <option key={s} value={s}>{s}</option>)}
+                </select>
+              </div>
+
+              <div className={styles.actionField}>
                 <label className={styles.actionLabel}>Assign To</label>
                 <select disabled={!editing} value={editing ? updateForm.assignedToId : (ticket.assignedToId || '')}
                   onChange={e => setUpdateForm(f => ({ ...f, assignedToId: e.target.value }))}
@@ -251,6 +262,7 @@ export default function TicketDetailPage() {
               <div className={styles.infoRow}><span>Created</span><span>{new Date(ticket.createdAt).toLocaleDateString()}</span></div>
               <div className={styles.infoRow}><span>Updated</span><span>{new Date(ticket.updatedAt).toLocaleDateString()}</span></div>
               {ticket.resolvedAt && <div className={styles.infoRow}><span>Resolved</span><span>{new Date(ticket.resolvedAt).toLocaleDateString()}</span></div>}
+              <div className={styles.infoRow}><span>Software</span><span>{ticket.software || '—'}</span></div>
               <div className={styles.infoRow}><span>Notes</span><span>{ticket.notes?.length || 0}</span></div>
             </div>
 

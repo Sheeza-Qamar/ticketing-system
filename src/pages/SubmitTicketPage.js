@@ -4,15 +4,14 @@ import toast from 'react-hot-toast';
 import { ticketApi } from '../services/api';
 import { MdConfirmationNumber, MdSend, MdCheckCircle } from 'react-icons/md';
 import styles from './SubmitTicketPage.module.css';
-
-const DEPARTMENTS = ['SUPPORT', 'TECHNICAL', 'BILLING', 'SALES', 'HR', 'IT'];
-const PRIORITIES  = ['LOW', 'NORMAL', 'HIGH', 'URGENT'];
+import { DEPARTMENTS, SOFTWARE_LIST, PRIORITIES } from '../constants/ticketOptions';
+import { APP_NAME } from '../constants/appBranding';
 
 export default function SubmitTicketPage() {
   const [form, setForm] = useState({
-    fromName: '', fromEmail: '', phone: '',
+    fromName: '', fromEmail: '', pakNo: '', phone: '',
     subject: '', description: '',
-    department: 'SUPPORT', priority: 'NORMAL',
+    department: 'SUPPORT', software: 'PEF', priority: 'NORMAL',
   });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(null);
@@ -21,8 +20,8 @@ export default function SubmitTicketPage() {
 
   const submit = async (e) => {
     e.preventDefault();
-    const { fromName, fromEmail, subject, description } = form;
-    if (!fromName || !fromEmail || !subject || !description)
+    const { fromName, fromEmail, pakNo, subject, description, software } = form;
+    if (!fromName || !fromEmail || !pakNo || !subject || !description || !software)
       return toast.error('Please fill in all required fields');
     setLoading(true);
     try {
@@ -49,7 +48,7 @@ export default function SubmitTicketPage() {
         </div>
         <div className={styles.successActions}>
           <Link to="/track" className={styles.trackBtn}>Track This Ticket</Link>
-          <button onClick={() => { setSubmitted(null); setForm({ fromName: '', fromEmail: '', phone: '', subject: '', description: '', department: 'SUPPORT', priority: 'NORMAL' }); }}
+          <button onClick={() => { setSubmitted(null); setForm({ fromName: '', fromEmail: '', pakNo: '', phone: '', subject: '', description: '', department: 'SUPPORT', software: 'PEF', priority: 'NORMAL' }); }}
             className={styles.newTicketBtn}>Submit Another Ticket</button>
         </div>
         <Link to="/" className={styles.homeLink}>← Back to Home</Link>
@@ -63,7 +62,7 @@ export default function SubmitTicketPage() {
         <div className={styles.formHeader}>
           <Link to="/" className={styles.logo}>
             <span style={{ color: 'var(--c-primary)', fontSize: 26 }}>⬡</span>
-            <span>DeskFlow</span>
+            <span className={styles.logoName}>{APP_NAME}</span>
           </Link>
           <div className={styles.headerIcon}><MdConfirmationNumber size={28} /></div>
           <h1 className={styles.formTitle}>Submit a Ticket</h1>
@@ -78,18 +77,25 @@ export default function SubmitTicketPage() {
               <div className={styles.field}>
                 <label className={styles.label}>Full Name <span className={styles.req}>*</span></label>
                 <input name="fromName" value={form.fromName} onChange={handle}
-                  placeholder="John Doe" className={styles.input} />
+                  placeholder="IT splt. Sheeza" className={styles.input} />
               </div>
               <div className={styles.field}>
                 <label className={styles.label}>Email Address <span className={styles.req}>*</span></label>
                 <input name="fromEmail" type="email" value={form.fromEmail} onChange={handle}
-                  placeholder="john@example.com" className={styles.input} />
+                  placeholder="sheeza@paf.mil" className={styles.input} />
               </div>
             </div>
-            <div className={styles.field}>
-              <label className={styles.label}>Phone Number <span className={styles.optional}>(optional)</span></label>
-              <input name="phone" value={form.phone} onChange={handle}
-                placeholder="+92 300 0000000" className={styles.input} />
+            <div className={styles.twoCol}>
+              <div className={styles.field}>
+                <label className={styles.label}>Pak No <span className={styles.req}>*</span></label>
+                <input name="pakNo" value={form.pakNo} onChange={handle}
+                  placeholder="e.g. 12345" className={styles.input} required />
+              </div>
+              <div className={styles.field}>
+                <label className={styles.label}>Phone Number <span className={styles.optional}>(optional)</span></label>
+                <input name="phone" value={form.phone} onChange={handle}
+                  placeholder="4455" className={styles.input} />
+              </div>
             </div>
           </div>
 
@@ -115,11 +121,17 @@ export default function SubmitTicketPage() {
                 </select>
               </div>
               <div className={styles.field}>
-                <label className={styles.label}>Priority</label>
-                <select name="priority" value={form.priority} onChange={handle} className={styles.select}>
-                  {PRIORITIES.map(p => <option key={p} value={p}>{p}</option>)}
+                <label className={styles.label}>Software <span className={styles.req}>*</span></label>
+                <select name="software" value={form.software} onChange={handle} className={styles.select} required>
+                  {SOFTWARE_LIST.map(s => <option key={s} value={s}>{s}</option>)}
                 </select>
               </div>
+            </div>
+            <div className={styles.field}>
+              <label className={styles.label}>Priority</label>
+              <select name="priority" value={form.priority} onChange={handle} className={styles.select}>
+                {PRIORITIES.map(p => <option key={p} value={p}>{p}</option>)}
+              </select>
             </div>
           </div>
 

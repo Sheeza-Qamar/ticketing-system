@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MdConfirmationNumber, MdSearch, MdSupportAgent, MdArrowForward } from 'react-icons/md';
 import styles from './LandingPage.module.css';
+import { APP_NAME, APP_COPYRIGHT } from '../constants/appBranding';
 
 export default function LandingPage() {
   return (
@@ -11,7 +12,7 @@ export default function LandingPage() {
         <div className={styles.headerInner}>
           <div className={styles.logo}>
             <span className={styles.logoIcon}>⬡</span>
-            <span>DeskFlow</span>
+            <span className={styles.logoName}>{APP_NAME}</span>
           </div>
           <div className={styles.headerActions}>
             <Link to="/track" className={styles.linkBtn}>Track Ticket</Link>
@@ -39,16 +40,6 @@ export default function LandingPage() {
             <MdSearch size={20} />
             Track My Ticket
           </Link>
-        </div>
-
-        {/* Stats bar */}
-        <div className={styles.statsBar}>
-          {[['99.9%', 'Uptime'], ['< 2hrs', 'Avg Response'], ['24/7', 'Support'], ['4.9★', 'Rating']].map(([val, label]) => (
-            <div key={label} className={styles.stat}>
-              <span className={styles.statVal}>{val}</span>
-              <span className={styles.statLabel}>{label}</span>
-            </div>
-          ))}
         </div>
       </section>
 
@@ -80,7 +71,7 @@ export default function LandingPage() {
       </section>
 
       <footer className={styles.footer}>
-        <span>© 2024 DeskFlow. All rights reserved.</span>
+        <span>{APP_COPYRIGHT}</span>
         <div className={styles.footerLinks}>
           <Link to="/submit-ticket">Submit Ticket</Link>
           <Link to="/track">Track Ticket</Link>

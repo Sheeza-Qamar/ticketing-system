@@ -5,10 +5,11 @@ import { ticketApi } from '../services/api';
 import { MdSearch, MdFilterList, MdAdd, MdRefresh, MdDelete, MdOpenInNew } from 'react-icons/md';
 import { useAuth } from '../hooks/useAuth';
 import styles from './TicketsPage.module.css';
+import { DEPARTMENTS, SOFTWARE_FILTER } from '../constants/ticketOptions';
 
 const STATUSES  = ['ALL', 'OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED', 'OVERDUE'];
 const PRIORITIES = ['ALL', 'URGENT', 'HIGH', 'NORMAL', 'LOW'];
-const DEPARTMENTS = ['ALL', 'SUPPORT', 'TECHNICAL', 'BILLING', 'SALES', 'HR', 'IT'];
+const DEPT_FILTER = ['ALL', ...DEPARTMENTS];
 
 export default function TicketsPage() {
   const { isAdmin } = useAuth();
@@ -18,6 +19,7 @@ export default function TicketsPage() {
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [priorityFilter, setPriorityFilter] = useState('ALL');
   const [deptFilter, setDeptFilter] = useState('ALL');
+  const [softwareFilter, setSoftwareFilter] = useState('ALL');
   const [sortBy, setSortBy] = useState('newest');
   const [deleting, setDeleting] = useState(null);
 
@@ -40,12 +42,15 @@ export default function TicketsPage() {
         t.ticketNumber?.toLowerCase().includes(q) ||
         t.subject?.toLowerCase().includes(q) ||
         t.fromName?.toLowerCase().includes(q) ||
-        t.fromEmail?.toLowerCase().includes(q)
+        t.fromEmail?.toLowerCase().includes(q) ||
+        t.pakNo?.toLowerCase().includes(q) ||
+        t.software?.toLowerCase().includes(q)
       );
     }
     if (statusFilter !== 'ALL') list = list.filter(t => t.status === statusFilter);
     if (priorityFilter !== 'ALL') list = list.filter(t => t.priority === priorityFilter);
     if (deptFilter !== 'ALL') list = list.filter(t => t.department === deptFilter);
+    if (softwareFilter !== 'ALL') list = list.filter(t => t.software === softwareFilter);
 
     list.sort((a, b) => {
       if (sortBy === 'newest') return new Date(b.createdAt) - new Date(a.createdAt);
@@ -57,7 +62,7 @@ export default function TicketsPage() {
       return 0;
     });
     return list;
-  }, [tickets, search, statusFilter, priorityFilter, deptFilter, sortBy]);
+  }, [tickets, search, statusFilter, priorityFilter, deptFilter, softwareFilter, sortBy]);
 
   const handleDelete = async (id, e) => {
     e.stopPropagation();
@@ -114,7 +119,10 @@ export default function TicketsPage() {
             {PRIORITIES.map(p => <option key={p} value={p}>{p === 'ALL' ? 'All Priority' : p}</option>)}
           </select>
           <select value={deptFilter} onChange={e => setDeptFilter(e.target.value)} className={styles.filterSelect}>
-            {DEPARTMENTS.map(d => <option key={d} value={d}>{d === 'ALL' ? 'All Dept.' : d}</option>)}
+            {DEPT_FILTER.map(d => <option key={d} value={d}>{d === 'ALL' ? 'All Dept.' : d}</option>)}
+          </select>
+          <select value={softwareFilter} onChange={e => setSoftwareFilter(e.target.value)} className={styles.filterSelect}>
+            {SOFTWARE_FILTER.map(s => <option key={s} value={s}>{s === 'ALL' ? 'All Software' : s}</option>)}
           </select>
           <select value={sortBy} onChange={e => setSortBy(e.target.value)} className={styles.filterSelect}>
             <option value="newest">Newest First</option>
@@ -152,7 +160,7 @@ export default function TicketsPage() {
           <div className={styles.empty}>
             <span style={{ fontSize: 40 }}>🎫</span>
             <p>No tickets found matching your filters</p>
-            <button onClick={() => { setSearch(''); setStatusFilter('ALL'); setPriorityFilter('ALL'); setDeptFilter('ALL'); }}
+            <button onClick={() => { setSearch(''); setStatusFilter('ALL'); setPriorityFilter('ALL'); setDeptFilter('ALL'); setSoftwareFilter('ALL'); }}
               className={styles.clearBtn}>Clear Filters</button>
           </div>
         ) : (
@@ -164,6 +172,7 @@ export default function TicketsPage() {
                   <th>Subject</th>
                   <th>From</th>
                   <th>Department</th>
+                  <th>Software</th>
                   <th>Status</th>
                   <th>Priority</th>
                   <th>Assigned To</th>
@@ -186,9 +195,11 @@ export default function TicketsPage() {
                       <div className={styles.fromCell}>
                         <div className={styles.fromName}>{t.fromName}</div>
                         <div className={styles.fromEmail}>{t.fromEmail}</div>
+                        {t.pakNo && <div className={styles.fromEmail}>Pak No: {t.pakNo}</div>}
                       </div>
                     </td>
                     <td><span className={styles.dept}>{t.department}</span></td>
+                    <td><span className={styles.dept}>{t.software || '—'}</span></td>
                     <td><span className={`badge badge-${t.status?.toLowerCase()}`}>{t.status?.replace('_', ' ')}</span></td>
                     <td>
                       <span className={`badge badge-${t.priority?.toLowerCase()}`}>

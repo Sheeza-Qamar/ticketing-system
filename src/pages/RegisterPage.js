@@ -5,6 +5,7 @@ import { authApi } from '../services/api';
 import { useAuth } from '../hooks/useAuth';
 import { MdPerson, MdEmail, MdLock, MdBadge } from 'react-icons/md';
 import styles from './AuthPage.module.css';
+import { APP_NAME } from '../constants/appBranding';
 
 export default function RegisterPage() {
   const { login } = useAuth();
@@ -41,7 +42,7 @@ export default function RegisterPage() {
         <div className={styles.cardHeader}>
           <Link to="/" className={styles.logoLink}>
             <span style={{ color: 'var(--c-primary)', fontSize: 28 }}>⬡</span>
-            <span className={styles.logoText}>DeskFlow</span>
+            <span className={styles.logoText}>{APP_NAME}</span>
           </Link>
           <h1 className={styles.title}>Create Account</h1>
           <p className={styles.subtitle}>Register as staff or agent</p>
