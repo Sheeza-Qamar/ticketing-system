@@ -21,6 +21,28 @@ export default function LandingPage() {
       </header>
 
       <section className={styles.hero}>
+        <div className={styles.heroBg} aria-hidden>
+          <div className={styles.gradientMesh} />
+          <div className={`${styles.blob} ${styles.blob1}`} />
+          <div className={`${styles.blob} ${styles.blob2}`} />
+          <div className={`${styles.blob} ${styles.blob3}`} />
+          <div className={styles.orbitRing} />
+          <div className={styles.gridLines} />
+          {[...Array(8)].map((_, i) => (
+            <span
+              key={i}
+              className={styles.particle}
+              style={{
+                '--delay': `${i * -1.1}s`,
+                '--left': `${8 + i * 11}%`,
+                '--top': `${12 + ((i * 17) % 58)}%`,
+              }}
+            />
+          ))}
+          <span className={styles.floatShape}>⬡</span>
+          <span className={styles.floatShape2}>◇</span>
+          <span className={styles.floatShape3}>○</span>
+        </div>
         <div className={styles.heroInner}>
           <div className={styles.heroBadge}>Complaint Management</div>
           <h1 className={styles.heroTitle}>
