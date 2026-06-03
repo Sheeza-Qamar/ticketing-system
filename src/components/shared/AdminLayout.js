@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import {
   MdDashboard, MdConfirmationNumber, MdPeople, MdLogout,
@@ -7,6 +7,7 @@ import {
 } from 'react-icons/md';
 import styles from './AdminLayout.module.css';
 import { APP_NAME } from '../../constants/appBranding';
+import '../../styles/adminTheme.css';
 
 const navItems = [
   { to: '/dashboard', icon: MdDashboard,           label: 'Dashboard' },
@@ -23,13 +24,12 @@ export default function AdminLayout({ children }) {
   const handleLogout = () => { logout(); navigate('/login'); };
 
   return (
-    <div className={styles.shell}>
-      {/* Sidebar */}
+    <div className={`${styles.shell} admin-theme`}>
       <aside className={`${styles.sidebar} ${sidebarOpen ? '' : styles.collapsed}`}>
-        <div className={styles.logo}>
-          <span className={styles.logoIcon}>⬡</span>
+        <Link to="/dashboard" className={styles.logo}>
+          <span className={styles.logoMark}>⬡</span>
           {sidebarOpen && <span className={styles.logoText}>{APP_NAME}</span>}
-        </div>
+        </Link>
 
         <nav className={styles.nav}>
           {navItems.map(({ to, icon: Icon, label, adminOnly }) => {
@@ -76,11 +76,11 @@ export default function AdminLayout({ children }) {
                   <div className={styles.dropdownHeader}>
                     <div className={styles.avatarLg}>{user?.firstName?.[0]}{user?.lastName?.[0]}</div>
                     <div>
-                      <div style={{ fontWeight: 600 }}>{user?.firstName} {user?.lastName}</div>
-                      <div style={{ color: 'var(--c-text-2)', fontSize: 12 }}>{user?.email}</div>
+                      <div style={{ fontWeight: 700, color: '#0f172a' }}>{user?.firstName} {user?.lastName}</div>
+                      <div className={styles.dropdownEmail}>{user?.email}</div>
                     </div>
                   </div>
-                  <hr style={{ border: 'none', borderTop: '1px solid var(--c-border)', margin: '8px 0' }} />
+                  <hr className={styles.dropdownDivider} />
                   <button className={styles.dropdownItem} onClick={handleLogout}>
                     <MdLogout size={16} /> Sign out
                   </button>

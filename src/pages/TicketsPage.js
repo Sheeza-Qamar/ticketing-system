@@ -195,7 +195,7 @@ export default function TicketsPage() {
                       <div className={styles.fromCell}>
                         <div className={styles.fromName}>{t.fromName}</div>
                         <div className={styles.fromEmail}>{t.fromEmail}</div>
-                        {t.pakNo && <div className={styles.fromEmail}>Pak No: {t.pakNo}</div>}
+                        {t.pakNo && <div className={styles.fromPak}>Pak No: {t.pakNo}</div>}
                       </div>
                     </td>
                     <td><span className={styles.dept}>{t.department}</span></td>

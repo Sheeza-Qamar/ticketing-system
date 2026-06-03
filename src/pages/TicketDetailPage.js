@@ -176,10 +176,23 @@ export default function TicketDetailPage() {
                   rows={4}
                 />
                 <div className={styles.noteFormActions}>
-                  <label className={styles.internalCheck}>
-                    <input type="checkbox" checked={noteInternal}
-                      onChange={e => setNoteInternal(e.target.checked)} />
-                    Internal note (hidden from customer)
+                  <label className={`${styles.internalCheck} ${noteInternal ? styles.internalCheckActive : ''}`}>
+                    <input
+                      type="checkbox"
+                      className={styles.internalCheckbox}
+                      checked={noteInternal}
+                      onChange={e => setNoteInternal(e.target.checked)}
+                    />
+                    <div className={styles.internalCheckContent}>
+                      <span className={styles.markItLabel}>
+                        <span className={styles.markItBadge}>Mark it</span>
+                        <span className={styles.markItHint}> — tick this box</span>
+                      </span>
+                      <span className={styles.internalCheckText}>
+                        For an <strong>internal note</strong> only (hidden from customer on Track Ticket).
+                        Leave unchecked to send a <strong>public reply</strong>.
+                      </span>
+                    </div>
                   </label>
                   <button type="submit" disabled={addingNote || !noteContent.trim()} className={styles.sendBtn}>
                     {addingNote ? <span className="spinner" /> : <><MdSend size={16} /> Send Reply</>}

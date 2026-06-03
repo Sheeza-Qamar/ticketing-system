@@ -25,7 +25,15 @@ const StatCard = ({ icon: Icon, label, value, color, sub }) => (
   </div>
 );
 
-const PIE_COLORS = ['#3b82f6', '#f59e0b', '#10b981', '#6b7280', '#ef4444'];
+const PIE_COLORS = ['#0284c7', '#f59e0b', '#10b981', '#64748b', '#ef4444'];
+
+const chartTooltip = {
+  background: '#ffffff',
+  border: '1px solid #e2e8f0',
+  borderRadius: 10,
+  color: '#0f172a',
+  boxShadow: '0 4px 16px rgba(15,23,42,0.08)',
+};
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -82,7 +90,7 @@ export default function DashboardPage() {
 
       {/* Stat Cards */}
       <div className={styles.statsGrid}>
-        <StatCard icon={MdConfirmationNumber} label="Total Tickets"    value={stats?.totalTickets}      color="#00c9ff" />
+        <StatCard icon={MdConfirmationNumber} label="Total Tickets"    value={stats?.totalTickets}      color="#0284c7" />
         <StatCard icon={MdHourglassTop}       label="Open"             value={stats?.openTickets}       color="#3b82f6" />
         <StatCard icon={MdTrendingUp}          label="In Progress"      value={stats?.inProgressTickets} color="#f59e0b" />
         <StatCard icon={MdCheckCircle}         label="Resolved"         value={stats?.resolvedTickets}   color="#10b981" />
@@ -108,8 +116,8 @@ export default function DashboardPage() {
                     <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip contentStyle={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)', borderRadius: 8, color: 'var(--c-text)' }} />
-                <Legend wrapperStyle={{ color: 'var(--c-text-2)', fontSize: 12 }} />
+                <Tooltip contentStyle={chartTooltip} />
+                <Legend wrapperStyle={{ color: '#64748b', fontSize: 12 }} />
               </PieChart>
             </ResponsiveContainer>
           )}
@@ -125,11 +133,11 @@ export default function DashboardPage() {
           ) : (
             <ResponsiveContainer width="100%" height={260}>
               <BarChart data={barData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--c-border)" />
-                <XAxis dataKey="name" tick={{ fill: 'var(--c-text-2)', fontSize: 12 }} />
-                <YAxis tick={{ fill: 'var(--c-text-2)', fontSize: 12 }} allowDecimals={false} />
-                <Tooltip contentStyle={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)', borderRadius: 8, color: 'var(--c-text)' }} />
-                <Bar dataKey="count" fill="var(--c-primary)" radius={[6, 6, 0, 0]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis dataKey="name" tick={{ fill: '#64748b', fontSize: 12 }} />
+                <YAxis tick={{ fill: '#64748b', fontSize: 12 }} allowDecimals={false} />
+                <Tooltip contentStyle={chartTooltip} />
+                <Bar dataKey="count" fill="#0284c7" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           )}

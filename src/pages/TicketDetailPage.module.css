@@ -1,4 +1,4 @@
-.page { animation: fadeIn 0.3s ease; }
+.page { animation: fadeIn 0.3s ease; color: #0f172a; }
 
 .backBtn {
   display: inline-flex; align-items: center; gap: 6px;
@@ -20,10 +20,11 @@
 .mainCol { display: flex; flex-direction: column; gap: 20px; }
 
 .ticketHeader {
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-lg);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
   padding: 28px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 .ticketMeta { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
 .ticketNum {
@@ -40,10 +41,11 @@
 
 /* Section */
 .section {
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-lg);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
   padding: 24px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 .sectionTitle {
   font-size: 14px; font-weight: 700; color: var(--c-text);
@@ -103,27 +105,131 @@
 .noteContent { font-size: 14px; line-height: 1.7; color: var(--c-text-2); }
 
 /* Add Note Form */
-.addNoteForm { border-top: 1px solid var(--c-border); padding-top: 20px; }
+.addNoteForm {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 20px;
+}
+
 .noteTextarea {
-  width: 100%; background: var(--c-surface2); border: 1px solid var(--c-border);
-  border-radius: var(--radius); padding: 14px; color: var(--c-text);
-  font-size: 14px; resize: vertical; outline: none; transition: all 0.2s;
-  font-family: inherit; line-height: 1.6;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+  color: #0f172a;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+  transition: all 0.2s;
+  font-family: inherit;
+  line-height: 1.6;
 }
-.noteTextarea:focus { border-color: var(--c-primary); box-shadow: 0 0 0 3px rgba(0,201,255,0.1); }
-.noteTextarea::placeholder { color: var(--c-text-3); }
+
+.noteTextarea:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.noteTextarea::placeholder {
+  color: #94a3b8;
+}
+
 .noteFormActions {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-top: 12px; flex-wrap: wrap; gap: 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 14px;
+  flex-wrap: wrap;
+  gap: 14px;
 }
+
 .internalCheck {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 13px; color: var(--c-text-2); cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+  min-width: 260px;
+  max-width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.internalCheck:hover {
+  border-color: #bae6fd;
+  background: #f0f9ff;
+}
+
+.internalCheckActive {
+  border-color: #7c3aed;
+  background: #f5f3ff;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+
+.internalCheckbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: #7c3aed;
+  cursor: pointer;
+}
+
+.internalCheckContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.markItLabel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.markItBadge {
+  display: inline-block;
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 6px;
+  line-height: 1.2;
+}
+
+.markItHint {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.internalCheckActive .markItBadge {
+  background: linear-gradient(135deg, #6d28d9, #5b21b6);
+}
+
+.internalCheckText {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.internalCheckText strong {
+  color: #0f172a;
+  font-weight: 700;
 }
 .sendBtn {
   display: inline-flex; align-items: center; gap: 7px;
-  background: linear-gradient(135deg, var(--c-primary), #0099cc);
-  color: #0a0f1e; font-weight: 700; font-size: 13px;
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: #ffffff; font-weight: 700; font-size: 13px;
   padding: 10px 20px; border-radius: var(--radius); border: none;
   transition: all 0.15s; box-shadow: 0 2px 12px rgba(0,201,255,0.25);
 }
@@ -134,8 +240,9 @@
 .sideCol { display: flex; flex-direction: column; gap: 16px; }
 
 .actionCard {
-  background: var(--c-surface); border: 1px solid var(--c-border);
-  border-radius: var(--radius-lg); padding: 20px;
+  background: #ffffff; border: 1px solid #e2e8f0;
+  border-radius: 14px; padding: 20px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 .actionCardHeader {
   display: flex; align-items: center; justify-content: space-between;
@@ -162,8 +269,8 @@
 
 .saveBtn {
   width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px;
-  background: linear-gradient(135deg, var(--c-primary), #0099cc);
-  color: #0a0f1e; font-weight: 700; font-size: 13px;
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: #ffffff; font-weight: 700; font-size: 13px;
   padding: 11px; border-radius: var(--radius); border: none; margin-top: 4px;
   transition: all 0.15s; box-shadow: 0 2px 12px rgba(0,201,255,0.25);
 }
@@ -171,8 +278,9 @@
 .saveBtn:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .infoCard {
-  background: var(--c-surface); border: 1px solid var(--c-border);
-  border-radius: var(--radius-lg); padding: 20px;
+  background: #ffffff; border: 1px solid #e2e8f0;
+  border-radius: 14px; padding: 20px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 .infoCardTitle { font-size: 13px; font-weight: 700; margin-bottom: 14px; }
 .infoRow {

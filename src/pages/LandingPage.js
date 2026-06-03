@@ -7,13 +7,12 @@ import { APP_NAME, APP_COPYRIGHT } from '../constants/appBranding';
 export default function LandingPage() {
   return (
     <div className={styles.page}>
-      {/* Header */}
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <div className={styles.logo}>
+          <Link to="/" className={styles.logo}>
             <span className={styles.logoIcon}>⬡</span>
             <span className={styles.logoName}>{APP_NAME}</span>
-          </div>
+          </Link>
           <div className={styles.headerActions}>
             <Link to="/track" className={styles.linkBtn}>Track Ticket</Link>
             <Link to="/login" className={styles.loginBtn}>Staff Login</Link>
@@ -21,36 +20,37 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* Hero */}
       <section className={styles.hero}>
-        <div className={styles.heroBadge}>Professional Support System</div>
-        <h1 className={styles.heroTitle}>
-          Fast, Organized<br />
-          <span className={styles.heroAccent}>Ticket Management</span>
-        </h1>
-        <p className={styles.heroSub}>
-          Submit complaints, track progress, and get resolutions — all in one place.
-        </p>
-        <div className={styles.heroActions}>
-          <Link to="/submit-ticket" className={styles.primaryBtn}>
-            <MdConfirmationNumber size={20} />
-            Submit a Ticket
-          </Link>
-          <Link to="/track" className={styles.outlineBtn}>
-            <MdSearch size={20} />
-            Track My Ticket
-          </Link>
+        <div className={styles.heroInner}>
+          <div className={styles.heroBadge}>Complaint Management</div>
+          <h1 className={styles.heroTitle}>
+            Organized support for<br />
+            <span className={styles.heroAccent}>PEF · OAS · FIMS</span>
+          </h1>
+          <p className={styles.heroSub}>
+            Submit complaints, track ticket status, and let your team resolve issues — all in one secure system.
+          </p>
+          <div className={styles.heroActions}>
+            <Link to="/submit-ticket" className={styles.primaryBtn}>
+              <MdConfirmationNumber size={20} />
+              Submit a Ticket
+            </Link>
+            <Link to="/track" className={styles.outlineBtn}>
+              <MdSearch size={20} />
+              Track My Ticket
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Features */}
       <section className={styles.features}>
         <h2 className={styles.sectionTitle}>Everything You Need</h2>
+        <p className={styles.sectionSub}>Built for department staff and support agents</p>
         <div className={styles.featureGrid}>
           {[
-            { icon: MdConfirmationNumber, title: 'Smart Ticketing', desc: 'Auto-generated ticket numbers. Track every complaint from open to resolved.' },
-            { icon: MdSearch, title: 'Real-time Tracking', desc: 'Enter your ticket number anytime to check status, notes, and assignments.' },
-            { icon: MdSupportAgent, title: 'Agent Dashboard', desc: 'Powerful admin panel with stats, filters, assignments, and priority management.' },
+            { icon: MdConfirmationNumber, title: 'Smart Ticketing', desc: 'Auto-generated ticket numbers with software, department, and Pak No on every request.' },
+            { icon: MdSearch, title: 'Real-time Tracking', desc: 'Customers check status anytime with their ticket number — only public replies are visible.' },
+            { icon: MdSupportAgent, title: 'Agent Dashboard', desc: 'Manage tickets, assign agents, internal notes, and priority from one admin panel.' },
           ].map(({ icon: Icon, title, desc }) => (
             <div key={title} className={styles.featureCard}>
               <div className={styles.featureIcon}><Icon size={26} /></div>
@@ -61,10 +61,9 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className={styles.cta}>
-        <h2>Ready to get help?</h2>
-        <p>Submit your ticket now — our team responds fast.</p>
+        <h2>Ready to submit a complaint?</h2>
+        <p>Our support team will review and respond to your ticket.</p>
         <Link to="/submit-ticket" className={styles.primaryBtn}>
           Get Started <MdArrowForward size={18} />
         </Link>
