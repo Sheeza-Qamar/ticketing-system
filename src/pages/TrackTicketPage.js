@@ -47,7 +47,7 @@ export default function TrackTicketPage() {
       {/* Header */}
       <div className={styles.header}>
         <Link to="/" className={styles.logo}>
-          <span style={{ color: 'var(--c-primary)', fontSize: 26 }}>⬡</span>
+          <span className={styles.logoMark}>⬡</span>
           <span className={styles.logoName}>{APP_NAME}</span>
         </Link>
       </div>

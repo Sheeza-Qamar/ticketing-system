@@ -61,7 +61,7 @@ export default function SubmitTicketPage() {
       <div className={styles.formCard}>
         <div className={styles.formHeader}>
           <Link to="/" className={styles.logo}>
-            <span style={{ color: 'var(--c-primary)', fontSize: 26 }}>⬡</span>
+            <span className={styles.logoMark}>⬡</span>
             <span className={styles.logoName}>{APP_NAME}</span>
           </Link>
           <div className={styles.headerIcon}><MdConfirmationNumber size={28} /></div>
